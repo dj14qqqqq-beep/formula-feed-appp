@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#28745d" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="분유 기록" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <title>분유 기록</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="topbar" aria-label="요약">
+        <div>
+          <p class="eyebrow">오늘의 수유</p>
+          <h1>분유 기록</h1>
+          <button class="install-button" type="button" id="installApp" hidden>앱 설치</button>
+        </div>
+        <figure class="hero-photo">
+          <img src="./assets/main-baby.jpg" alt="분유를 먹고 있는 아기" />
+        </figure>
+      </section>
+
+      <section class="summary-grid" aria-label="오늘 요약">
+        <article class="summary-card">
+          <span>총 섭취량</span>
+          <strong id="todayTotal">0 ml</strong>
+        </article>
+        <article class="summary-card">
+          <span>수유 횟수</span>
+          <strong id="todayCount">0회</strong>
+        </article>
+        <article class="summary-card">
+          <span>평균량</span>
+          <strong id="todayAverage">0 ml</strong>
+        </article>
+        <article class="summary-card">
+          <span>최근 수유</span>
+          <strong id="lastFeed">없음</strong>
+        </article>
+      </section>
+
+      <section class="progress-panel" aria-label="목표량">
+        <div class="progress-copy">
+          <label for="dailyGoal">하루 목표량</label>
+          <div>
+            <input id="dailyGoal" type="number" min="0" step="10" inputmode="numeric" />
+            <span>ml</span>
+          </div>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div id="goalBar"></div>
+        </div>
+        <p id="goalText">목표량을 설정해 주세요.</p>
+      </section>
+
+      <section class="panel week-panel" aria-label="최근 7일 통계">
+        <div class="panel-title">
+          <div>
+            <h2>최근 7일</h2>
+            <p id="weekSummary">최근 기록을 모아 보여줍니다.</p>
+          </div>
+        </div>
+        <div id="weekBars" class="week-bars"></div>
+      </section>
+
+      <section class="content-grid">
+        <form id="feedForm" class="panel form-panel">
+          <div class="panel-title">
+            <h2 id="formTitle">수유 추가</h2>
+            <button class="ghost-button" type="button" id="fillNow">현재 시간</button>
+          </div>
+
+          <label>
+            날짜
+            <input id="feedDate" type="date" required />
+          </label>
+
+          <label>
+            시간
+            <input id="feedTime" type="time" required />
+          </label>
+
+          <label>
+            분유량
+            <div class="amount-row">
+              <input id="feedAmount" type="number" min="0" step="5" inputmode="numeric" required />
+              <span>ml</span>
+            </div>
+          </label>
+
+          <div class="quick-amounts" aria-label="빠른 분유량 선택">
+            <button type="button" data-amount="80">80</button>
+            <button type="button" data-amount="100">100</button>
+            <button type="button" data-amount="120">120</button>
+            <button type="button" data-amount="160">160</button>
+            <button type="button" data-amount="200">200</button>
+          </div>
+
+          <label>
+            메모
+            <textarea id="feedNote" rows="3" placeholder="트림, 남긴 양, 컨디션 등"></textarea>
+          </label>
+
+          <div class="form-buttons">
+            <button class="primary-button" type="submit" id="saveRecord">기록 저장</button>
+            <button class="ghost-button" type="button" id="cancelEdit" hidden>수정 취소</button>
+          </div>
+        </form>
+
+        <section class="panel records-panel" aria-label="기록 목록">
+          <div class="panel-title records-title">
+            <div>
+              <h2>기록</h2>
+              <p id="selectedDateSummary">선택한 날짜의 기록입니다.</p>
+            </div>
+            <div class="record-actions">
+              <input id="filterDate" type="date" aria-label="기록 날짜 선택" />
+              <button class="icon-button" type="button" id="exportCsv" title="CSV 내보내기" aria-label="CSV 내보내기">
+                <span>↓</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="recordsList" class="records-list"></div>
+          <p id="emptyState" class="empty-state">아직 기록이 없습니다.</p>
+        </section>
+      </section>
+    </main>
+
+    <template id="recordTemplate">
+      <article class="record-item">
+        <div class="record-time"></div>
+        <div class="record-detail">
+          <strong></strong>
+          <p></p>
+        </div>
+        <div class="record-buttons">
+          <button class="edit-button" type="button">수정</button>
+          <button class="delete-button" type="button" aria-label="기록 삭제">삭제</button>
+        </div>
+      </article>
+    </template>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
